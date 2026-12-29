@@ -1,0 +1,16 @@
+#[derive(Drop)]
+struct Account {
+    cents: u32,
+    ghost cap: { cents ≤ 4294967294 },
+}
+
+#[total]
+pub fn debit(balance: u32) -> u32
+    requires { balance ≤ 4294967295 }
+    ensures nonnegative { 0 ≤ result }
+    ensures exact { result ≡ (balance - 1) }
+{
+    let cents = if balance == 0 { 0u32 } else { balance - 1 };
+    let account = Account { cents };
+    account.cents
+}
