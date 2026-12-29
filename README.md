@@ -41,3 +41,9 @@ replay grants no deployment permissions. Review the oracle and retain a
 trusted copy of the manifest separately before relying on a comparison.
 
 See [the registration protocol and full-domain argument](PREREGISTRATION.md) for the assumptions behind these results.
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE). Some files include or adapt material
+from Rattle, copyright 2026 Anthropic PBC, under the same license. See
+[NOTICE](NOTICE) for the list.

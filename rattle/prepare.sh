@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# The syscall table step is adapted, with changes, from model.bzl and call_table.bzl
+# in https://github.com/anthropics/rattle. Copyright 2026 Anthropic PBC. See NOTICE.
 # Run once. This installs nothing on PATH. Use only a new, private cache.
 set -euo pipefail
 cd "$(dirname "$0")/.."

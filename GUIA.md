@@ -17,7 +17,7 @@ python3 -B rattle/fixed32/test_evidence.py -v
 ```
 
 ```text
-Ran 6 tests in 0.087s
+Ran 7 tests in 0.134s
 
 OK
 ```

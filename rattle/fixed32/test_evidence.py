@@ -16,9 +16,13 @@ class Evidence(unittest.TestCase):
             }
 
     def reject(self, key, bad):
-        self.assertNotEqual(self.files[key], bad)
+        self.reject_all({key: bad})
+
+    def reject_all(self, changes):
+        for key, bad in changes.items():
+            self.assertNotEqual(self.files[key], bad)
         with self.assertRaises(AssertionError):
-            audit(lambda path: bad if path == key else self.files[path])
+            audit(lambda path: changes.get(path, self.files[path]))
 
     def test_mismatched_source(self):
         self.reject("D001/wallet.rt", self.files["D002/wallet.rt"])
@@ -34,6 +38,27 @@ class Evidence(unittest.TestCase):
         status = json.loads(self.files[key])
         del status["artifacts"]["wallet.theorem"]
         self.reject(key, json.dumps(status).encode())
+
+    def test_theorem_for_wrong_program(self):
+        """A consistent record of success must not outweigh the wrong output."""
+        for case in ("D003", "D004"):  # One error inside the sample, one outside.
+            with self.subTest(case=case):
+                status = json.loads(self.files[case + "/status.json"])
+                status["exit"]["prove"] = 0
+                status["artifacts"]["wallet.theorem"] = "0" * 64
+                log = self.files[case + "/commands"].splitlines()
+                prove = json.loads(log[0])
+                self.assertEqual(prove["argv"][-2:], ["prove", case])
+                prove["exit"] = 0
+                self.reject_all(
+                    {
+                        case + "/status.json": json.dumps(status).encode(),
+                        case + "/commands": b"\n".join(
+                            [json.dumps(prove).encode(), *log[1:]]
+                        ),
+                        case + "/prove.stderr": b"",
+                    }
+                )
 
     def test_diagnostic_without_model(self):
         self.assertIsNone(witness("goal returns-clause-exact, line 15"))
