@@ -1,0 +1,5 @@
+Copyright 2026 Anthropic PBC
+SPDX-License-Identifier: Apache-2.0
+
+From https://github.com/anthropics/rattle. The upstream header was removed
+from Lib.antt, whose bytes are pinned by the archived evidence. See NOTICE.

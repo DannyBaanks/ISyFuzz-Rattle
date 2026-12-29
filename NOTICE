@@ -1,0 +1,24 @@
+ISyFuzz for Rattle
+Copyright 2026 The ISyFuzz-Rattle Authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository includes and adapts material from Rattle
+(https://github.com/anthropics/rattle), licensed under the Apache License,
+Version 2.0, at commit 3237c1496bb7566637d2bacf51c67d8c984d4e56:
+
+  Rattle
+  Copyright 2026 Anthropic PBC
+  This product includes software developed at Anthropic PBC.
+
+- rattle/Lib.antt, and its copies in rattle/fixed32/results.tar.xz, have the
+  code lines of the Lib.antt files in Rattle's proofs/ folders. The upstream
+  header was removed. The bytes are pinned by the archived evidence, so the
+  header is kept in rattle/Lib.antt.license.
+- rattle/prepare.sh adapts parts of rattle/logic/linux/table/model.bzl and
+  rattle/logic/linux/table/call_table.bzl. Modified.
+- rattle/compiler.sh follows the steps of the rules in rattle/bazel/.
+- The prove.stderr files in rattle/fixed32/results.tar.xz are output of the
+  Rattle compiler.
+
+This project is not affiliated with or endorsed by Anthropic.

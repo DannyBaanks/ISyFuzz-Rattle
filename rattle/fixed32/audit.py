@@ -103,6 +103,7 @@ def audit(read):
         model = witness(diag)
         if proof:
             assert not goals and model is None
+            assert valid, f"{key} records a theorem for a wrong program"
         else:
             assert "has goals that its tactic doesn't prove" in diag and goals, key
             if model is not None:
