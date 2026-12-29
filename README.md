@@ -39,3 +39,5 @@ The original source and sample bytes are unchanged. The observation build
 uses --unproved. A module theorem does not certify that binary. A successful
 replay grants no deployment permissions. Review the oracle and retain a
 trusted copy of the manifest separately before relying on a comparison.
+
+See [the registration protocol and full-domain argument](PREREGISTRATION.md) for the assumptions behind these results.
